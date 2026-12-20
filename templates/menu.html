@@ -4,191 +4,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCANMENU | Marigold Restaurant</title>
 
-<title>SCANMENU | Luxury Digital Dining</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:#090909;
+    color:#f5f0e6;
+    font-family:Montserrat,sans-serif;
+    padding:15px;
 }
 
-body {
-    background: #090909;
-    color: #f5f0e6;
-    font-family: 'Montserrat', sans-serif;
-    padding: 20px;
+.container{max-width:700px;margin:auto}
+
+header{
+    text-align:center;
+    padding:40px 15px;
+    border:1px solid #9b7b3d;
+    background:linear-gradient(145deg,#201b12,#090909);
+    border-radius:8px;
 }
 
-.container {
-    max-width: 650px;
-    margin: auto;
+.logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:43px;
+    font-weight:700;
+    letter-spacing:6px;
+    color:#e6c477;
 }
 
-header {
-    text-align: center;
-    padding: 48px 15px 38px;
-    border: 1px solid #8d7136;
-    background: linear-gradient(145deg, #191714, #090909);
-    border-radius: 5px;
-    position: relative;
+.tagline{
+    color:#c9b47d;
+    font-size:9px;
+    letter-spacing:4px;
+    margin-top:8px;
 }
 
-.logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 47px;
-    font-weight: 700;
-    letter-spacing: 7px;
-    background: linear-gradient(
-        90deg,
-        #9c762e,
-        #f9e4a5,
-        #c69c45,
-        #fff0b9
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.restaurant{
+    color:#f5e8c9;
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    margin-top:20px;
 }
 
-.tagline {
-    color: #c9b47d;
-    font-size: 9px;
-    letter-spacing: 5px;
-    margin-top: 10px;
+.line{
+    width:65px;height:1px;
+    background:#c6a35b;
+    margin:18px auto;
 }
 
-.line {
-    width: 65px;
-    height: 1px;
-    background: #c6a35b;
-    margin: 22px auto;
+.subtitle{
+    color:#d5c8a8;
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    font-style:italic;
 }
 
-.subtitle {
-    color: #d5c8a8;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-style: italic;
+.heading{text-align:center;margin:35px 0 20px}
+
+.heading p{
+    color:#c5a35a;
+    font-size:9px;
+    letter-spacing:4px;
 }
 
-.section-heading {
-    text-align: center;
-    margin: 38px 0 25px;
+.heading h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:38px;
+    color:#f4e8cb;
+    font-weight:500;
 }
 
-.section-heading p {
-    color: #c5a35a;
-    font-size: 9px;
-    letter-spacing: 5px;
-    margin-bottom: 8px;
+.filters{
+    display:flex;
+    gap:9px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:25px 0;
 }
 
-.section-heading h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    font-weight: 500;
-    color: #f4e8cb;
+.filters button{
+    background:#17140f;
+    color:#d9c28e;
+    border:1px solid #806633;
+    padding:11px 17px;
+    border-radius:25px;
+    font-size:11px;
+    cursor:pointer;
 }
 
-.item {
-    background: linear-gradient(110deg, #1b1915, #10100f);
-    border: 1px solid #423720;
-    padding: 23px;
-    margin-bottom: 16px;
-    border-radius: 4px;
-    transition: 0.3s;
+.filters button.active{
+    background:#c6a35b;
+    color:#090909;
+    font-weight:700;
 }
 
-.item h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    font-weight: 600;
-    color: #f2e7cf;
-    margin-bottom: 7px;
+.category-section{margin:30px 0}
+
+.category-title{
+    color:#d8b76e;
+    font-family:'Cormorant Garamond',serif;
+    font-size:27px;
+    border-bottom:1px solid #514127;
+    padding-bottom:10px;
+    margin-bottom:13px;
 }
 
-.category {
-    color: #ad9970;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+.item{
+    background:linear-gradient(110deg,#1b1915,#10100f);
+    border:1px solid #423720;
+    padding:16px;
+    margin-bottom:10px;
+    border-radius:5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
 }
 
-.price {
-    color: #dfbd70;
-    font-size: 19px;
-    font-weight: 600;
-    margin-top: 17px;
-    letter-spacing: 1px;
+.item h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    font-weight:600;
+    color:#f2e7cf;
 }
 
-footer {
-    text-align: center;
-    margin-top: 45px;
-    padding: 25px 10px;
-    border-top: 1px solid #423720;
+.price{
+    color:#dfbd70;
+    font-size:15px;
+    font-weight:600;
+    white-space:nowrap;
 }
 
-footer h3 {
-    font-family: 'Cormorant Garamond', serif;
-    color: #d5b56b;
-    letter-spacing: 4px;
-    font-size: 20px;
+.type-label{
+    font-size:9px;
+    letter-spacing:1px;
+    margin-top:5px;
 }
 
-footer p {
-    font-size: 9px;
-    color: #8f8778;
-    letter-spacing: 2px;
-    margin-top: 9px;
+.type-label.veg{color:#78c987}
+.type-label.nonveg{color:#ed7777}
+
+.empty{
+    color:#a99b7d;
+    text-align:center;
+    padding:25px;
 }
 
-@media(max-width: 480px) {
-    body {
-        padding: 13px;
-    }
+footer{
+    text-align:center;
+    margin-top:45px;
+    padding:25px 10px;
+    border-top:1px solid #423720;
+}
 
-    .logo {
-        font-size: 37px;
-        letter-spacing: 5px;
-    }
+footer h3{
+    font-family:'Cormorant Garamond',serif;
+    color:#d5b56b;
+    letter-spacing:4px;
+    font-size:20px;
+}
 
-    .section-heading h2 {
-        font-size: 33px;
-    }
+footer p{
+    font-size:9px;
+    color:#8f8778;
+    letter-spacing:2px;
+    margin-top:9px;
+}
+
+@media(max-width:480px){
+    .logo{font-size:34px;letter-spacing:4px}
+    .item h3{font-size:20px}
+    .category-title{font-size:25px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
     <div class="logo">SCANMENU</div>
     <div class="tagline">THE ART OF DIGITAL DINING</div>
     <div class="line"></div>
+    <div class="restaurant">{{ menu.restaurant }}</div>
     <div class="subtitle">Discover. Explore. Enjoy.</div>
 </header>
 
-<div class="section-heading">
+<div class="heading">
     <p>CURATED FOR YOU</p>
     <h2>Our Menu</h2>
     <div class="line"></div>
 </div>
 
-{% for item in menu %}
-<div class="item">
-    <h3>{{ item.name }}</h3>
-    <p class="category">{{ item.category }}</p>
-    <p class="price">₹ {{ item.price }}</p>
+<div class="filters">
+    <button class="active" onclick="filterMenu('All',this)">All Menu</button>
+    <button onclick="filterMenu('Veg',this)">🟢 Veg</button>
+    <button onclick="filterMenu('Non-Veg',this)">🔴 Non-Veg</button>
 </div>
+
+<div id="menu-container">
+{% for category in categories %}
+<section class="category-section" data-type="{{ category.type }}">
+    <h2 class="category-title">{{ category.name }}</h2>
+
+    {% for item in category.items %}
+    <div class="item">
+        <div>
+            <h3>{{ item.name }}</h3>
+            <p class="type-label {{ 'veg' if category.type == 'Veg' else 'nonveg' }}">
+                {{ category.type }}
+            </p>
+        </div>
+
+        {% if item.price %}
+        <div class="price">₹ {{ item.price }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>
 {% endfor %}
+</div>
 
 <footer>
     <h3>SCANMENU</h3>
@@ -196,6 +235,24 @@ footer p {
 </footer>
 
 </div>
+
+<script>
+function filterMenu(type,button){
+    document.querySelectorAll('.filters button').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    document.querySelectorAll('.category-section').forEach(section=>{
+        if(type === 'All' || section.dataset.type === type){
+            section.style.display = 'block';
+        }else{
+            section.style.display = 'none';
+        }
+    });
+}
+</script>
 
 </body>
 </html>
