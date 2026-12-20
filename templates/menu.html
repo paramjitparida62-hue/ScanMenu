@@ -211,7 +211,7 @@ footer p{
 <section class="category-section" data-type="{{ category.type }}">
     <h2 class="category-title">{{ category.name }}</h2>
 
-    {% for item in category.items %}
+    {% for item in category["items"] %}
     <div class="item">
         <div>
             <h3>{{ item.name }}</h3>
