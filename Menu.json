@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Chicken Biryani",
+    "price": 150,
+    "category": "Main Course"
+  },
+  {
+    "name": "Paneer Butter Masala",
+    "price": 180,
+    "category": "Main Course"
+  },
+  {
+    "name": "Cold Coffee",
+    "price": 80,
+    "category": "Drinks"
+  }
+]
