@@ -17,7 +17,11 @@ def home():
     with open(menu_file, "r", encoding="utf-8") as file:
         menu = json.load(file)
 
-    return render_template("menu.html", menu=menu)
+    return render_template(
+        "menu.html",
+        menu=menu,
+        categories=menu.get("categories", [])
+    )
 
 
 if __name__ == "__main__":
