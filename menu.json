@@ -1,17 +1,233 @@
-[
-  {
-    "name": "Chicken Biryani",
-    "price": 150,
-    "category": "Main Course"
-  },
-  {
-    "name": "Paneer Butter Masala",
-    "price": 180,
-    "category": "Main Course"
-  },
-  {
-    "name": "Cold Coffee",
-    "price": 80,
-    "category": "Drinks"
-  }
-]
+
+{
+  "restaurant": "Marigold Restaurant",
+  "currency": "INR",
+  "categories": [
+    {
+      "name": "VEG SOUP",
+      "type": "Veg",
+      "items": [
+        {"name": "Tomato Soup", "price": ""},
+        {"name": "Sweet Corn Soup", "price": ""},
+        {"name": "Hot & Sour Soup", "price": ""},
+        {"name": "Veg Manchow Soup", "price": ""}
+      ]
+    },
+    {
+      "name": "NON-VEG SOUP",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Chicken Soup", "price": ""},
+        {"name": "Chicken Hot & Sour Soup", "price": ""},
+        {"name": "Chicken Manchow Soup", "price": ""}
+      ]
+    },
+    {
+      "name": "VEG STARTER",
+      "type": "Veg",
+      "items": [
+        {"name": "Veg Manchurian", "price": ""},
+        {"name": "Chilli Paneer", "price": ""},
+        {"name": "Paneer 65", "price": ""},
+        {"name": "Crispy Corn", "price": ""},
+        {"name": "Veg Spring Roll", "price": ""}
+      ]
+    },
+    {
+      "name": "NON-VEG STARTER",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Chicken Chilli (Bone)", "price": ""},
+        {"name": "Chicken Chilli (Boneless)", "price": ""},
+        {"name": "Chicken Manchurian", "price": ""},
+        {"name": "Chicken Lollipop", "price": ""}
+      ]
+    },
+    {
+      "name": "TANDOOR VEG",
+      "type": "Veg",
+      "items": [
+        {"name": "Paneer Tikka", "price": ""},
+        {"name": "Paneer Achari Tikka", "price": ""},
+        {"name": "Paneer Makhamali Tikka", "price": ""}
+      ]
+    },
+    {
+      "name": "TANDOOR NON-VEG",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Tandoori Chicken", "price": ""},
+        {"name": "Chicken Tikka", "price": ""},
+        {"name": "Chicken Malai Tikka", "price": ""},
+        {"name": "Chicken Seekh Kebab", "price": ""}
+      ]
+    },
+    {
+      "name": "DAL",
+      "type": "Veg",
+      "items": [
+        {"name": "Dal Fry", "price": ""},
+        {"name": "Dal Tadka", "price": ""},
+        {"name": "Dal Makhani", "price": ""}
+      ]
+    },
+    {
+      "name": "VEG MAIN COURSE",
+      "type": "Veg",
+      "items": [
+        {"name": "Mix Veg", "price": ""},
+        {"name": "Veg Kadai", "price": ""},
+        {"name": "Aloo Gobi", "price": ""},
+        {"name": "Chana Masala", "price": ""}
+      ]
+    },
+    {
+      "name": "PANEER MAIN COURSE",
+      "type": "Veg",
+      "items": [
+        {"name": "Paneer Butter Masala", "price": ""},
+        {"name": "Kadai Paneer", "price": ""},
+        {"name": "Shahi Paneer", "price": ""},
+        {"name": "Palak Paneer", "price": ""}
+      ]
+    },
+    {
+      "name": "MUSHROOM MAIN COURSE",
+      "type": "Veg",
+      "items": [
+        {"name": "Mushroom Masala", "price": ""},
+        {"name": "Kadai Mushroom", "price": ""}
+      ]
+    },
+    {
+      "name": "CHICKEN MAIN COURSE",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Chicken Curry", "price": ""},
+        {"name": "Chicken Masala", "price": ""},
+        {"name": "Butter Chicken", "price": ""},
+        {"name": "Kadai Chicken", "price": ""},
+        {"name": "Chicken Do Pyaza", "price": ""}
+      ]
+    },
+    {
+      "name": "FISH MAIN COURSE",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Fish Curry", "price": ""},
+        {"name": "Fish Masala", "price": ""}
+      ]
+    },
+    {
+      "name": "PRAWN MAIN COURSE",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Prawn Curry", "price": ""},
+        {"name": "Prawn Masala", "price": ""}
+      ]
+    },
+    {
+      "name": "CRAB",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Crab Masala", "price": ""},
+        {"name": "Crab Curry", "price": ""}
+      ]
+    },
+    {
+      "name": "MUTTON MAIN COURSE",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Mutton Curry", "price": ""},
+        {"name": "Mutton Masala", "price": ""},
+        {"name": "Mutton Kassa", "price": ""}
+      ]
+    },
+    {
+      "name": "EGG MAIN COURSE",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Egg Curry", "price": ""},
+        {"name": "Egg Masala", "price": ""},
+        {"name": "Egg Bhurji", "price": ""}
+      ]
+    },
+    {
+      "name": "BIRYANI",
+      "type": "Non-Veg",
+      "items": [
+        {"name": "Chicken Biryani", "price": ""},
+        {"name": "Mutton Biryani", "price": ""},
+        {"name": "Egg Biryani", "price": ""}
+      ]
+    },
+    {
+      "name": "RICE & PULAO",
+      "type": "Veg",
+      "items": [
+        {"name": "Steam Rice", "price": ""},
+        {"name": "Jeera Rice", "price": ""},
+        {"name": "Veg Pulao", "price": ""},
+        {"name": "Fried Rice", "price": ""}
+      ]
+    },
+    {
+      "name": "NOODLES & CHINESE",
+      "type": "Veg",
+      "items": [
+        {"name": "Veg Hakka Noodles", "price": ""},
+        {"name": "Veg Chowmein", "price": ""},
+        {"name": "Veg Fried Rice", "price": ""}
+      ]
+    },
+    {
+      "name": "ROLLS",
+      "type": "Veg",
+      "items": [
+        {"name": "Veg Roll", "price": ""},
+        {"name": "Paneer Roll", "price": ""}
+      ]
+    },
+    {
+      "name": "ROTI, NAAN & PARATHA",
+      "type": "Veg",
+      "items": [
+        {"name": "Tandoori Roti", "price": ""},
+        {"name": "Butter Roti", "price": ""},
+        {"name": "Plain Naan", "price": ""},
+        {"name": "Butter Naan", "price": ""},
+        {"name": "Garlic Naan", "price": ""},
+        {"name": "Paratha", "price": ""}
+      ]
+    },
+    {
+      "name": "PAPAD, SALAD & RAITA",
+      "type": "Veg",
+      "items": [
+        {"name": "Roasted Papad", "price": ""},
+        {"name": "Masala Papad", "price": ""},
+        {"name": "Green Salad", "price": ""},
+        {"name": "Boondi Raita", "price": ""}
+      ]
+    },
+    {
+      "name": "BEVERAGES & JUICES",
+      "type": "Veg",
+      "items": [
+        {"name": "Cold Coffee", "price": ""},
+        {"name": "Fresh Lime Soda", "price": ""},
+        {"name": "Orange Juice", "price": ""},
+        {"name": "Mineral Water", "price": ""}
+      ]
+    },
+    {
+      "name": "ICE CREAM & DESSERTS",
+      "type": "Veg",
+      "items": [
+        {"name": "Vanilla Ice Cream", "price": ""},
+        {"name": "Chocolate Ice Cream", "price": ""},
+        {"name": "Gulab Jamun", "price": ""}
+      ]
+    }
+  ]
+}
