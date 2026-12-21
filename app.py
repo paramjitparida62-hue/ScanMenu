@@ -13,10 +13,12 @@ app = Flask(
 )
 
 
+# DATABASE CONNECTION
 def get_db_connection():
     return psycopg2.connect(os.environ["DATABASE_URL"])
 
 
+# CREATE DATABASE TABLES
 def create_tables():
     connection = get_db_connection()
     cursor = connection.cursor()
@@ -63,6 +65,7 @@ def create_tables():
     connection.close()
 
 
+# MAIN QR MENU
 @app.route("/")
 def home():
     menu_file = BASE_DIR / "menu.json"
@@ -77,13 +80,16 @@ def home():
     )
 
 
+# DATABASE CONNECTION CHECK
 @app.route("/db-check")
 def db_check():
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
+
         cursor.execute("SELECT version();")
         cursor.fetchone()
+
         cursor.close()
         connection.close()
 
@@ -94,6 +100,47 @@ def db_check():
         return "Database connection failed", 500
 
 
+# DATABASE TABLES CHECK
+@app.route("/db-tables-check")
+def db_tables_check():
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT table_name
+            FROM information_schema.tables
+            WHERE table_schema = 'public'
+            ORDER BY table_name;
+        """)
+
+        tables = [row[0] for row in cursor.fetchall()]
+
+        cursor.close()
+        connection.close()
+
+        required_tables = [
+            "restaurants",
+            "users",
+            "menu_categories",
+            "menu_items"
+        ]
+
+        all_created = all(
+            table in tables for table in required_tables
+        )
+
+        return {
+            "tables_found": tables,
+            "all_required_tables_created": all_created
+        }
+
+    except Exception:
+        app.logger.exception("Table check failed")
+        return "Table check failed", 500
+
+
+# AUTOMATIC TABLE CREATION ON STARTUP
 try:
     create_tables()
     print("ScanMenu database tables are ready!")
