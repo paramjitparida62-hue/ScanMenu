@@ -1,232 +1,2345 @@
-
 {
   "restaurant": "Marigold Restaurant",
   "currency": "INR",
   "categories": [
     {
-      "name": "VEG SOUP",
-      "type": "Veg",
+      "name": "Veg Soup",
       "items": [
-        {"name": "Tomato Soup", "price": ""},
-        {"name": "Sweet Corn Soup", "price": ""},
-        {"name": "Hot & Sour Soup", "price": ""},
-        {"name": "Veg Manchow Soup", "price": ""}
+        {
+          "name": "Veg. Sweet Corn Soup",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Wonton Soup",
+          "price": 90,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Clear Soup",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Manchow Soup",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Hot & Sour Soup",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Burnt Garlic Soup",
+          "price": 90,
+          "type": "veg"
+        },
+        {
+          "name": "Cream of Tomato Soup",
+          "price": 70,
+          "type": "veg"
+        },
+        {
+          "name": "Cream of Mushroom Soup",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Okaya Soup",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Lemon Coriander Soup",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Special Marigold Soup",
+          "price": 120,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "NON-VEG SOUP",
-      "type": "Non-Veg",
+      "name": "Non-Veg Soup",
       "items": [
-        {"name": "Chicken Soup", "price": ""},
-        {"name": "Chicken Hot & Sour Soup", "price": ""},
-        {"name": "Chicken Manchow Soup", "price": ""}
+        {
+          "name": "Chicken Sweet Corn Soup",
+          "price": 100,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Wonton Soup",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Clear Soup",
+          "price": 100,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Manchow Soup",
+          "price": 100,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Hot & Sour Soup",
+          "price": 100,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Burnt Garlic Soup",
+          "price": 110,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Okaya Soup",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lemon Coriander Soup",
+          "price": 100,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lung Fung Soup",
+          "price": 120,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Soup",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Special Marigold Soup",
+          "price": 140,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "VEG STARTER",
-      "type": "Veg",
+      "name": "Veg Starter",
       "items": [
-        {"name": "Veg Manchurian", "price": ""},
-        {"name": "Chilli Paneer", "price": ""},
-        {"name": "Paneer 65", "price": ""},
-        {"name": "Crispy Corn", "price": ""},
-        {"name": "Veg Spring Roll", "price": ""}
+        {
+          "name": "American Corn (S/N) Paper",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Baby Corn (S/N) Paper",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom (S/N) Paper",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer (S/N) Paper",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Crispy Veg",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Singapuri",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Kung Pao Paneer",
+          "price": 210,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Chilli",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Chilli",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Garlic Paneer",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Garlic Mushroom",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Schezwan Paneer",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Schezwan Mushroom",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Spicy Paneer",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Spicy Mushroom",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Lollipop",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer 65",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom 65",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Chatpati",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Lovely Corn",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Chana Chilli",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Honey Chilli Potato",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Finger",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Manchurian",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Corn Cheese Balls",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer 5 Stick",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Chilli Chinese",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Golden Fried Babycorn",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Manchurian",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Pakoda",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Pakoda",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Onion Pokoida",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "French Fry",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Assorted Pakoda",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Bali Panner",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Babycorn Chilli",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Sizzler",
+          "price": 320,
+          "type": "veg"
+        },
+        {
+          "name": "Chana Rost",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Manchurian",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Crispy Chilli Baby Corn",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Baby Corn Manchurian",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Gobi Manchurian",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "American Chopssuay (Veg)",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "American Chopssuay (N.Veg)",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Gobi Chilli",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Boil Corn",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Singapurei Stick",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Lollipop",
+          "price": 220,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "NON-VEG STARTER",
-      "type": "Non-Veg",
+      "name": "Non-Veg Starter",
       "items": [
-        {"name": "Chicken Chilli (Bone)", "price": ""},
-        {"name": "Chicken Chilli (Boneless)", "price": ""},
-        {"name": "Chicken Manchurian", "price": ""},
-        {"name": "Chicken Lollipop", "price": ""}
+        {
+          "name": "Chicken Chilli (Bone)",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Chilli (Boneless)",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Manchurian",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lollipop",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Taipai",
+          "price": 240,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Garlic",
+          "price": 210,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Dragon",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Spider",
+          "price": 230,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Majestic",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Baby",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Balli",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Chilli",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken 65",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Pakoda (Bone)",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Pakoda (Boneless)",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Pakoda (Bone & Boneless)",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Pakoda",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Pakoda",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Chilli",
+          "price": 280,
+          "type": "non-veg"
+        },
+        {
+          "name": "Schezwan Fish",
+          "price": 280,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Shanghai",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Hot Garlic Fish",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Finger",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Chilli",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Golden Fried Prawn",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Schezwan Prawn",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Bali Prawn",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Garlic Prawn",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn 65",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Salt & Paper",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Salt & Paper",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Salt & Paper",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Sizzler",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Schezwan Prawn",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Honey Chilli Chicken",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Butter Egg Omelette",
+          "price": 90,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "TANDOOR VEG",
-      "type": "Veg",
+      "name": "Tandoor (Veg)",
       "items": [
-        {"name": "Paneer Tikka", "price": ""},
-        {"name": "Paneer Achari Tikka", "price": ""},
-        {"name": "Paneer Makhamali Tikka", "price": ""}
+        {
+          "name": "Paneer Tikka",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Achari Tikka",
+          "price": 240,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Makhamali Tikka",
+          "price": 270,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Ajwain Tikka",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Hariyali Tikka",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Malai Tikka",
+          "price": 240,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Harabhara Kabab",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Sahi Tikka",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Badami Tikka",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Seekh Kabar",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Clay Pot Mushroom",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Stuffed Mushroom",
+          "price": 250,
+          "type": "veg"
+        },
+        {
+          "name": "Aloo Ka Nazakat",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Panjabi Tikka",
+          "price": 230,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "TANDOOR NON-VEG",
-      "type": "Non-Veg",
+      "name": "Tandoor (Non-Veg)",
       "items": [
-        {"name": "Tandoori Chicken", "price": ""},
-        {"name": "Chicken Tikka", "price": ""},
-        {"name": "Chicken Malai Tikka", "price": ""},
-        {"name": "Chicken Seekh Kebab", "price": ""}
+        {
+          "name": "Chicken Tikka",
+          "price": 240,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Malai Tikka",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Hariyalli Kabab",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Adraki Kabab",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tikka with Tadaka",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kali Mirchi Kabab",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tandoor Lollipop",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Rashmi Kabab",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Nababi Kabab",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tangdi Kabab (2PC)",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lasuni Kabab",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kalimi Kabab (2PC)",
+          "price": 260,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Banjara Kabab",
+          "price": 280,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Alisan Kabab",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Seekh Kabab",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tandoor (Full)",
+          "price": 660,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tandoor (Half)",
+          "price": 350,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tandoor (1PC)",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Tikka",
+          "price": 390,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Ajwani Tikka",
+          "price": 390,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Lasuni Tikka",
+          "price": 390,
+          "type": "non-veg"
+        },
+        {
+          "name": "Seshimi Fish Sheek Kabab",
+          "price": 410,
+          "type": "non-veg"
+        },
+        {
+          "name": "Tandoori Pohola",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Malai Prawn Tikka",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Punjabi Prawn Tikka",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Tandoor Prawn",
+          "price": 390,
+          "type": "non-veg"
+        },
+        {
+          "name": "Tandoor Pomfret (1PC)",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Golden Kabab",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Marigold Special Chicken Kabab",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Rolly Polly Kabab",
+          "price": 370,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "DAL",
-      "type": "Veg",
+      "name": "Noodles",
       "items": [
-        {"name": "Dal Fry", "price": ""},
-        {"name": "Dal Tadka", "price": ""},
-        {"name": "Dal Makhani", "price": ""}
+        {
+          "name": "Veg. Noodles",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Non-Veg Noodles",
+          "price": 170,
+          "type": "non-veg"
+        },
+        {
+          "name": "Veg. Mix Noodles",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Non-Veg Mix Noodles",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chilli Garlic Noodles (Veg)",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Chilli Garlic Noodles (Non-Veg)",
+          "price": 170,
+          "type": "non-veg"
+        },
+        {
+          "name": "Veg. Chop Suey",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Non-Veg Chop Suey",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Pan Fry Noodles (Veg)",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Pan Fry Noodles (Non-Veg)",
+          "price": 210,
+          "type": "non-veg"
+        },
+        {
+          "name": "Schezwan Noodles (Veg)",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Schezwan Noodles (Non-Veg)",
+          "price": 180,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chinese Chop Suey",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Chinese Chop Suey (Non-Veg)",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Noodles",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Veg Hakka Noodles",
+          "price": 170,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "VEG MAIN COURSE",
-      "type": "Veg",
+      "name": "Roll",
       "items": [
-        {"name": "Mix Veg", "price": ""},
-        {"name": "Veg Kadai", "price": ""},
-        {"name": "Aloo Gobi", "price": ""},
-        {"name": "Chana Masala", "price": ""}
+        {
+          "name": "Veg Roll",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Mix Roll",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Roll",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Roll",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Spring Roll",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Egg Roll",
+          "price": 110,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Chicken Roll",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Double Egg Chicken Roll",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tikka Roll",
+          "price": 160,
+          "type": "non-veg"
+        },
+        {
+          "name": "Non-Veg. Spring Roll",
+          "price": 170,
+          "type": "non-veg"
+        },
+        {
+          "name": "Marigold Spl. Veg Roll",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Non-Veg Mix Roll",
+          "price": 200,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "PANEER MAIN COURSE",
-      "type": "Veg",
+      "name": "Biryani",
       "items": [
-        {"name": "Paneer Butter Masala", "price": ""},
-        {"name": "Kadai Paneer", "price": ""},
-        {"name": "Shahi Paneer", "price": ""},
-        {"name": "Palak Paneer", "price": ""}
+        {
+          "name": "Veg Biryani",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Special Biryani",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Chicken Dum Biryani",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Hyderabadi Biryani",
+          "price": 240,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tangdi Biryani",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tikka Biryani",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Biryani",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Biryani",
+          "price": 160,
+          "type": "non-veg"
+        },
+        {
+          "name": "Biryani Rice",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Biryani",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Prawn Biryani",
+          "price": 390,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tandoori Biryanni",
+          "price": 350,
+          "type": "non-veg"
+        },
+        {
+          "name": "Non Veg Special Biryani",
+          "price": 370,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "MUSHROOM MAIN COURSE",
-      "type": "Veg",
+      "name": "Rice",
       "items": [
-        {"name": "Mushroom Masala", "price": ""},
-        {"name": "Kadai Mushroom", "price": ""}
+        {
+          "name": "Plain Rice",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Jeera Rice",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Lemon Rice",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Tomato Rice",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Curd Rice",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Pulao",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Green Peas Pulao",
+          "price": 130,
+          "type": "veg"
+        },
+        {
+          "name": "Kashmiri Pulao",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Navaratna Pulao",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Fried Rice",
+          "price": 130,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Mix Fried Rice",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg. Schezwan Fried Rice",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Egg Fried Rice",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Fried Rice",
+          "price": 170,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mix Fried Rice (Non-Veg)",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Schezwan Fried Rice (Non-Veg)",
+          "price": 180,
+          "type": "non-veg"
+        },
+        {
+          "name": "Nashik Korean Fried Rice",
+          "price": 210,
+          "type": "veg"
+        },
+        {
+          "name": "Dal Khechedi",
+          "price": 160,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "CHICKEN MAIN COURSE",
-      "type": "Non-Veg",
+      "name": "Dal",
       "items": [
-        {"name": "Chicken Curry", "price": ""},
-        {"name": "Chicken Masala", "price": ""},
-        {"name": "Butter Chicken", "price": ""},
-        {"name": "Kadai Chicken", "price": ""},
-        {"name": "Chicken Do Pyaza", "price": ""}
+        {
+          "name": "Yellow Dal Fry",
+          "price": 60,
+          "type": "veg"
+        },
+        {
+          "name": "Jeera Dal",
+          "price": 60,
+          "type": "veg"
+        },
+        {
+          "name": "Dal Butter Fry",
+          "price": 70,
+          "type": "veg"
+        },
+        {
+          "name": "Yellow Dal Tadka",
+          "price": 90,
+          "type": "veg"
+        },
+        {
+          "name": "Black Dal Tadka",
+          "price": 90,
+          "type": "veg"
+        },
+        {
+          "name": "Dal Makhani",
+          "price": 110,
+          "type": "veg"
+        },
+        {
+          "name": "Dal Maharani",
+          "price": 130,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "FISH MAIN COURSE",
-      "type": "Non-Veg",
+      "name": "Veg",
       "items": [
-        {"name": "Fish Curry", "price": ""},
-        {"name": "Fish Masala", "price": ""}
+        {
+          "name": "Mix Veg",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Tadka",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Kadai",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Dopyaza",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Hyderabadi",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Jalfrezi",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Kolhapur",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Begum Bahar",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Kundan Masala",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Kofta",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Diwani Handi",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Badshah",
+          "price": 210,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Taka Tok",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Korma",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Lot Pot",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Jaipuri",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Malai Kofta",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Chana Masala",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Green Peas Masala",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Aloo Jeera",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Aloo Gobi Masala",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Kashmiri Aloo Dum",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Patiala",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Kandhari",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Navaratna Korma",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Chettinda",
+          "price": 210,
+          "type": "veg"
+        },
+        {
+          "name": "Satya Veg",
+          "price": 280,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Chatpati",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Chandini",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Mix Chips",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Butter Masala",
+          "price": 170,
+          "type": "veg"
+        },
+        {
+          "name": "Aloo Gobi Bhaja",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Marigold Special",
+          "price": 230,
+          "type": "veg"
+        },
+        {
+          "name": "Veg Jaikema",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Home Dopyaza",
+          "price": 220,
+          "type": "veg"
+        },
+        {
+          "name": "Dahi Baigana",
+          "price": 140,
+          "type": "veg"
+        },
+        {
+          "name": "Phulabani Aloo Dum",
+          "price": 190,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "PRAWN MAIN COURSE",
-      "type": "Non-Veg",
+      "name": "Paneer",
       "items": [
-        {"name": "Prawn Curry", "price": ""},
-        {"name": "Prawn Masala", "price": ""}
+        {
+          "name": "Paneer Butter Masala",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Malai Kofta",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Sahi Paneer",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Masala",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Korma",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Kadai",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Kalia",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Dopyaza",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Methi Malai",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Kola Puri",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Tikka Masala",
+          "price": 260,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Labab Masala",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Hyderabadi",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Finger Masala",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Taka Tak",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Posonda",
+          "price": 240,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Kaju Mastana",
+          "price": 300,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Bartha",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Bhurji",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Punjabi Masala",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Matar Paneer",
+          "price": 180,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Mushroom Kaju Mastana",
+          "price": 320,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Lotpot",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Chettinda",
+          "price": 250,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Methi Chaman",
+          "price": 280,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "CRAB",
-      "type": "Non-Veg",
+      "name": "Mushroom",
       "items": [
-        {"name": "Crab Masala", "price": ""},
-        {"name": "Crab Curry", "price": ""}
+        {
+          "name": "Mushroom Kaju Mastan",
+          "price": 300,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Butter Masala",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Masala",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Hyderabadi",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Kadai",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Dopyaza",
+          "price": 190,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Lot Pot",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Mustard Mushroom",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Lababdar",
+          "price": 200,
+          "type": "veg"
+        },
+        {
+          "name": "Mushroom Chettinda",
+          "price": 220,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "MUTTON MAIN COURSE",
-      "type": "Non-Veg",
+      "name": "Fish",
       "items": [
-        {"name": "Mutton Curry", "price": ""},
-        {"name": "Mutton Masala", "price": ""},
-        {"name": "Mutton Kassa", "price": ""}
+        {
+          "name": "Fish Curry",
+          "price": 160,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Mustard Curry",
+          "price": 180,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Bengali Curry",
+          "price": 160,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Masala",
+          "price": 160,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Kalia",
+          "price": 180,
+          "type": "non-veg"
+        },
+        {
+          "name": "Tawa Fish",
+          "price": 160,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Onion Fry",
+          "price": 170,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Fry",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mustard Pamphelet",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Pamphlet Masala",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Pamphlet Curry",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Fish Mustard Curry (Boneless)",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Pohola Machha (1PC)",
+          "price": 180,
+          "type": "non-veg"
+        },
+        {
+          "name": "Pohola Machha (2PC)",
+          "price": 340,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "EGG MAIN COURSE",
-      "type": "Non-Veg",
+      "name": "Prawn",
       "items": [
-        {"name": "Egg Curry", "price": ""},
-        {"name": "Egg Masala", "price": ""},
-        {"name": "Egg Bhurji", "price": ""}
+        {
+          "name": "Prawn Curry",
+          "price": 280,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Masala",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Malai Curry",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Kadai",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Dopyaza",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mustard Prawn",
+          "price": 310,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Hydrabadi",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Prawn Chettinda",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Methi Prawn",
+          "price": 310,
+          "type": "non-veg"
+        },
+        {
+          "name": "Lackinow Prawn",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Tiger Prawn (2PC)",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chilika Prawn (4PC)",
+          "price": 370,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "BIRYANI",
-      "type": "Non-Veg",
+      "name": "Chicken",
       "items": [
-        {"name": "Chicken Biryani", "price": ""},
-        {"name": "Mutton Biryani", "price": ""},
-        {"name": "Egg Biryani", "price": ""}
+        {
+          "name": "Chicken Curry",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Curry (Home Style)",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Masala",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kassa",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kadai",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Dopyaza",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Hyderabadi",
+          "price": 190,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Mugulai",
+          "price": 210,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Handi",
+          "price": 230,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Butter Masala",
+          "price": 230,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tikka Masala",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Punjabi Malala",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Bhuna Masala",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Hariyalli Masala",
+          "price": 260,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Mastana",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Patiala",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kalama Masala",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kimma Masala",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Afgani",
+          "price": 200,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lot Pot",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Radha Masala",
+          "price": 230,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Murg Masala",
+          "price": 280,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lababdar",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kalimirch",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Marigold Special",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Desi Chicken Curry",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Desi Chicken Masala",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Chingari",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Maharaja",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Lazawab",
+          "price": 240,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Bharatha",
+          "price": 260,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Shahazani",
+          "price": 250,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Chettinad",
+          "price": 270,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kolapuri",
+          "price": 220,
+          "type": "non-veg"
+        },
+        {
+          "name": "Methi Chicken",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Lackinow Chicken",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Tandoori Masala",
+          "price": 370,
+          "type": "non-veg"
+        },
+        {
+          "name": "Chicken Kaju Mastana",
+          "price": 340,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "RICE & PULAO",
-      "type": "Veg",
+      "name": "Crab",
       "items": [
-        {"name": "Steam Rice", "price": ""},
-        {"name": "Jeera Rice", "price": ""},
-        {"name": "Veg Pulao", "price": ""},
-        {"name": "Fried Rice", "price": ""}
+        {
+          "name": "Crab Masala",
+          "price": 370,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "NOODLES & CHINESE",
-      "type": "Veg",
+      "name": "Mutton",
       "items": [
-        {"name": "Veg Hakka Noodles", "price": ""},
-        {"name": "Veg Chowmein", "price": ""},
-        {"name": "Veg Fried Rice", "price": ""}
+        {
+          "name": "Mutton Curry",
+          "price": 280,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Kassa",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Masala",
+          "price": 290,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Rogan Juice",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Handi",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Kima Masala",
+          "price": 320,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Rozana",
+          "price": 300,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Curry Home Style",
+          "price": 310,
+          "type": "non-veg"
+        },
+        {
+          "name": "Mutton Mati Handi",
+          "price": 320,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "ROLLS",
-      "type": "Veg",
+      "name": "Egg",
       "items": [
-        {"name": "Veg Roll", "price": ""},
-        {"name": "Paneer Roll", "price": ""}
+        {
+          "name": "Boiled Egg",
+          "price": 40,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Curry",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Masala",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Kadai",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Dopyaza",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Butter Masala",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Bhujia",
+          "price": 120,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Bhujji Curry",
+          "price": 130,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Omlet",
+          "price": 80,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Pouch",
+          "price": 80,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Water Pouch",
+          "price": 90,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Tadka Black",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Tadka Yellow",
+          "price": 140,
+          "type": "non-veg"
+        },
+        {
+          "name": "Double Egg Tadka (Black/Yellow)",
+          "price": 160,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "ROTI, NAAN & PARATHA",
-      "type": "Veg",
+      "name": "Roti / Naan / Paratha",
       "items": [
-        {"name": "Tandoori Roti", "price": ""},
-        {"name": "Butter Roti", "price": ""},
-        {"name": "Plain Naan", "price": ""},
-        {"name": "Butter Naan", "price": ""},
-        {"name": "Garlic Naan", "price": ""},
-        {"name": "Paratha", "price": ""}
+        {
+          "name": "Tandoori Roti",
+          "price": 15,
+          "type": "veg"
+        },
+        {
+          "name": "Butter Roti",
+          "price": 20,
+          "type": "veg"
+        },
+        {
+          "name": "Chapati",
+          "price": 10,
+          "type": "veg"
+        },
+        {
+          "name": "Butter Chapatti",
+          "price": 20,
+          "type": "veg"
+        },
+        {
+          "name": "Plain Naan",
+          "price": 40,
+          "type": "veg"
+        },
+        {
+          "name": "Butter Naan",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Garlic Naan",
+          "price": 60,
+          "type": "veg"
+        },
+        {
+          "name": "Masala Naan",
+          "price": 70,
+          "type": "veg"
+        },
+        {
+          "name": "Plane Kulucha",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Masala Kulucha",
+          "price": 60,
+          "type": "veg"
+        },
+        {
+          "name": "Misi Roti",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Kashmir Naan",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Lachha Paratha",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Plane Paratha",
+          "price": 40,
+          "type": "veg"
+        },
+        {
+          "name": "Aloo Paratha",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Paratha",
+          "price": 90,
+          "type": "veg"
+        },
+        {
+          "name": "Methi Paratha",
+          "price": 60,
+          "type": "veg"
+        },
+        {
+          "name": "Pudina Paratha",
+          "price": 60,
+          "type": "veg"
+        },
+        {
+          "name": "Mughlai Paratha",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Paneer Kulcha",
+          "price": 70,
+          "type": "veg"
+        },
+        {
+          "name": "Cheese Garlic Naan",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Chicken Kima Naan",
+          "price": 170,
+          "type": "non-veg"
+        },
+        {
+          "name": "Egg Roti",
+          "price": 60,
+          "type": "non-veg"
+        }
       ]
     },
     {
-      "name": "PAPAD, SALAD & RAITA",
-      "type": "Veg",
+      "name": "Papad / Salad / Raita",
       "items": [
-        {"name": "Roasted Papad", "price": ""},
-        {"name": "Masala Papad", "price": ""},
-        {"name": "Green Salad", "price": ""},
-        {"name": "Boondi Raita", "price": ""}
+        {
+          "name": "Roasted Papad",
+          "price": 30,
+          "type": "veg"
+        },
+        {
+          "name": "Fried Papad",
+          "price": 30,
+          "type": "veg"
+        },
+        {
+          "name": "Masala Papad (Fried/Roasted)",
+          "price": 40,
+          "type": "veg"
+        },
+        {
+          "name": "Green Salad",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Onion Cucumber Salad",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Mix Raita",
+          "price": 70,
+          "type": "veg"
+        },
+        {
+          "name": "Plain Curd",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Dahi Salad",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Fruit Salad",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Chana Salad",
+          "price": 120,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "BEVERAGES & JUICES",
-      "type": "Veg",
+      "name": "Ice Cream",
       "items": [
-        {"name": "Cold Coffee", "price": ""},
-        {"name": "Fresh Lime Soda", "price": ""},
-        {"name": "Orange Juice", "price": ""},
-        {"name": "Mineral Water", "price": ""}
+        {
+          "name": "Butter Scotch",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Vanila",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Strawberry",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Chocolate",
+          "price": 80,
+          "type": "veg"
+        },
+        {
+          "name": "Tuty Fruity",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Fruit Salad",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Fruit Salad with Icecream",
+          "price": 140,
+          "type": "veg"
+        }
       ]
     },
     {
-      "name": "ICE CREAM & DESSERTS",
-      "type": "Veg",
+      "name": "Beverages / Mocktail",
       "items": [
-        {"name": "Vanilla Ice Cream", "price": ""},
-        {"name": "Chocolate Ice Cream", "price": ""},
-        {"name": "Gulab Jamun", "price": ""}
+        {
+          "name": "Tea",
+          "price": 20,
+          "type": "veg"
+        },
+        {
+          "name": "Coffee",
+          "price": 30,
+          "type": "veg"
+        },
+        {
+          "name": "Milk",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Butter Milk",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Lassi (Sweet/Salt)",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Milk Shake",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Milk Shake Ice Cream",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Choice of Juice",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Fresh Lime Soda",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Masala Cold Drinks",
+          "price": 50,
+          "type": "veg"
+        },
+        {
+          "name": "Cold Drinks",
+          "price": 30,
+          "type": "veg"
+        },
+        {
+          "name": "Jal Jeera",
+          "price": 30,
+          "type": "veg"
+        },
+        {
+          "name": "Fresh Lemmon Water",
+          "price": 30,
+          "type": "veg"
+        },
+        {
+          "name": "Mineral Water",
+          "price": 20,
+          "type": "veg"
+        },
+        {
+          "name": "Orio Shake",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Kitkat Shake",
+          "price": 120,
+          "type": "veg"
+        },
+        {
+          "name": "Cold Coffee with Ice-Cream",
+          "price": 130,
+          "type": "veg"
+        },
+        {
+          "name": "Blue Lagon",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Blue Noon",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Cindrela",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Virgin Majito",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Blue Curacao",
+          "price": 100,
+          "type": "veg"
+        },
+        {
+          "name": "Sunrice",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Ingrediente",
+          "price": 150,
+          "type": "veg"
+        },
+        {
+          "name": "Triranga",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Rainbow",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Rose Gaven Garden",
+          "price": 160,
+          "type": "veg"
+        },
+        {
+          "name": "Mikey Mouse",
+          "price": 120,
+          "type": "veg"
+        }
       ]
     }
   ]
