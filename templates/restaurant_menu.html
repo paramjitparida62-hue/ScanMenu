@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ restaurant_name }} | SCANMENU</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#101010;
+    color:#f5f0e5;
+    font-family:Arial,sans-serif;
+}
+header{
+    text-align:center;
+    padding:30px 15px;
+    background:#191919;
+    border-bottom:1px solid #b89550;
+}
+h1{color:#d9b66f;margin:0 0 8px}
+header p{color:#aaa;margin:5px}
+.container{max-width:750px;margin:auto;padding:18px}
+.filters{text-align:center;margin:20px 0}
+.filters button{
+    background:#292929;
+    color:white;
+    border:1px solid #b89550;
+    padding:10px 18px;
+    margin:4px;
+    border-radius:20px;
+}
+.filters button.active{background:#c5a15e;color:#111}
+.category-title{
+    color:#d9b66f;
+    border-bottom:1px solid #806b43;
+    padding-bottom:10px;
+    margin-top:28px;
+}
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 5px;
+    border-bottom:1px solid #333;
+}
+.item-name{font-weight:bold}
+.price{color:#d9b66f;font-weight:bold;white-space:nowrap}
+.food-type{font-size:12px;color:#aaa;margin-top:5px}
+.empty{text-align:center;color:#aaa;padding:30px}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>{{ restaurant_name }}</h1>
+    <p>Digital Food Menu</p>
+    <p>Powered by SCANMENU</p>
+</header>
+
+<div class="container">
+
+    <div class="filters">
+        <button class="active" onclick="filterItems('all',this)">All</button>
+        <button onclick="filterItems('veg',this)">Veg</button>
+        <button onclick="filterItems('non-veg',this)">Non-Veg</button>
+    </div>
+
+    {% if categories %}
+        {% for category in categories %}
+            <section>
+                <h2 class="category-title">{{ category.name }}</h2>
+
+                {% for item in category.items %}
+                    <div class="item" data-type="{{ item.type }}">
+                        <div>
+                            <div class="item-name">{{ item.name }}</div>
+                            <div class="food-type">
+                                {{ 'VEG' if item.type == 'veg' else 'NON-VEG' }}
+                            </div>
+                        </div>
+                        <div class="price">₹{{ item.price }}</div>
+                    </div>
+                {% endfor %}
+            </section>
+        {% endfor %}
+    {% else %}
+        <div class="empty">Menu will be available soon.</div>
+    {% endif %}
+
+</div>
+
+<footer>
+    © SCANMENU | Digital Restaurant Menu
+</footer>
+
+<script>
+function filterItems(type,button){
+    document.querySelectorAll('.filters button').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    document.querySelectorAll('.item').forEach(item=>{
+        item.style.display =
+            type === 'all' || item.dataset.type === type
+            ? 'flex' : 'none';
+    });
+
+    document.querySelectorAll('section').forEach(section=>{
+        const visible = [...section.querySelectorAll('.item')]
+            .some(item => item.style.display !== 'none');
+        section.style.display = visible ? 'block' : 'none';
+    });
+}
+</script>
+
+</body>
+</html>

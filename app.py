@@ -6,7 +6,6 @@ import hmac
 import secrets
 import psycopg2
 from pathlib import Path
-from functools import wraps
 from decimal import Decimal, InvalidOperation
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -98,22 +97,7 @@ def owner_restaurant_id():
     return session.get("restaurant_id")
 
 
-def check_owner_item(item_id):
-    connection = get_db_connection()
-    cursor = connection.cursor()
-
-    cursor.execute("""
-        SELECT id FROM menu_items
-        WHERE id = %s AND restaurant_id = %s;
-    """, (item_id, owner_restaurant_id()))
-
-    result = cursor.fetchone()
-    cursor.close()
-    connection.close()
-    return result is not None
-
-
-# EXISTING QR MENU - PRESERVED
+# EXISTING MARIGOLD QR MENU - DO NOT CHANGE
 @app.route("/")
 def home():
     menu_file = BASE_DIR / "menu.json"
@@ -125,6 +109,75 @@ def home():
         "menu.html",
         menu=menu,
         categories=menu.get("categories", [])
+    )
+
+
+# NEW PUBLIC QR MENU FOR EACH RESTAURANT
+@app.route("/r/<int:restaurant_id>")
+def restaurant_qr_menu(restaurant_id):
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT name, status
+        FROM restaurants
+        WHERE id = %s;
+    """, (restaurant_id,))
+
+    restaurant = cursor.fetchone()
+
+    if not restaurant or restaurant[1] != "approved":
+        cursor.close()
+        connection.close()
+        return "Restaurant menu not available.", 404
+
+    cursor.execute("""
+        SELECT mc.id, mc.name,
+               mi.name, mi.price, mi.type
+        FROM menu_categories mc
+        LEFT JOIN menu_items mi
+            ON mi.category_id = mc.id
+            AND mi.restaurant_id = mc.restaurant_id
+            AND mi.available = TRUE
+        WHERE mc.restaurant_id = %s
+        ORDER BY mc.id, mi.id;
+    """, (restaurant_id,))
+
+    rows = cursor.fetchall()
+
+    cursor.close()
+    connection.close()
+
+    categories = []
+
+    for row in rows:
+        category_id = row[0]
+
+        category = next(
+            (c for c in categories if c["id"] == category_id),
+            None
+        )
+
+        if category is None:
+            category = {
+                "id": category_id,
+                "name": row[1],
+                "items": []
+            }
+            categories.append(category)
+
+        if row[2] is not None:
+            categories[-1]["items"].append({
+                "name": row[2],
+                "price": row[3],
+                "type": row[4]
+            })
+
+    return render_template(
+        "restaurant_menu.html",
+        restaurant_name=restaurant[0],
+        categories=categories
     )
 
 
@@ -182,6 +235,7 @@ def db_tables_check():
 # OWNER REGISTRATION
 @app.route("/register", methods=["GET", "POST"])
 def register():
+
     if request.method == "POST":
 
         restaurant_name = request.form.get("restaurant_name", "").strip()
@@ -608,47 +662,18 @@ def owner_dashboard():
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>ScanMenu Owner Dashboard</title>
       <style>
-        body {
-          background:#101010;
-          color:white;
-          font-family:Arial;
-          padding:20px;
-          margin:0;
-        }
+        body { background:#101010; color:white; font-family:Arial; padding:20px; margin:0; }
         h1,h2 { color:#d9b66f; }
-        .card {
-          background:#202020;
-          padding:20px;
-          border-radius:12px;
-          border:1px solid #b89550;
-          margin:15px 0;
-        }
-        input,select {
-          box-sizing:border-box;
-          width:100%;
-          padding:12px;
-          margin:7px 0;
-          border:0;
-          border-radius:6px;
-        }
-        button {
-          padding:11px 15px;
-          border:0;
-          border-radius:6px;
-          background:#c5a15e;
-          color:black;
-          font-weight:bold;
-          cursor:pointer;
-          margin:4px 0;
-        }
+        .card { background:#202020; padding:20px; border-radius:12px;
+          border:1px solid #b89550; margin:15px 0; }
+        input,select { box-sizing:border-box; width:100%; padding:12px;
+          margin:7px 0; border:0; border-radius:6px; }
+        button { padding:11px 15px; border:0; border-radius:6px;
+          background:#c5a15e; color:black; font-weight:bold; cursor:pointer; margin:4px 0; }
         .danger { background:#bd4545; color:white; }
         .green { color:#76df9a; }
         .red { color:#ff8b8b; }
-        .item {
-          border-bottom:1px solid #555;
-          padding:15px 0;
-        }
-        .item form { margin:5px 0; }
+        .item { border-bottom:1px solid #555; padding:15px 0; }
         .logout { background:#555; color:white; }
       </style>
     </head>
@@ -662,6 +687,10 @@ def owner_dashboard():
         <p>Phone: {{ restaurant[2] or 'Not available' }}</p>
         <p>Status: <span class="green">{{ restaurant[1] }}</span></p>
         <p>Total Menu Items: {{ items|length }}</p>
+        <p>Your QR Menu Link:</p>
+        <p><a style="color:#d9b66f" href="{{ url_for('restaurant_qr_menu', restaurant_id=session['restaurant_id'], _external=True) }}" target="_blank">
+          {{ url_for('restaurant_qr_menu', restaurant_id=session['restaurant_id'], _external=True) }}
+        </a></p>
       </div>
 
       <div class="card">
@@ -675,28 +704,21 @@ def owner_dashboard():
 
       <div class="card">
         <h2>2. Add New Food Item</h2>
-
         {% if categories %}
         <form method="POST" action="{{ url_for('owner_add_item') }}">
           <input type="hidden" name="csrf_token" value="{{ token }}">
-
           <input name="item_name" placeholder="Food Item Name" required>
-
-          <input type="number" name="price" placeholder="Price in INR"
-                 min="0.01" step="0.01" required>
-
+          <input type="number" name="price" placeholder="Price in INR" min="0.01" step="0.01" required>
           <select name="category_id" required>
             <option value="">Select Category</option>
             {% for c in categories %}
               <option value="{{ c[0] }}">{{ c[1] }}</option>
             {% endfor %}
           </select>
-
           <select name="type" required>
             <option value="veg">Veg</option>
             <option value="non-veg">Non-Veg</option>
           </select>
-
           <button type="submit">ADD FOOD ITEM</button>
         </form>
         {% else %}
@@ -706,16 +728,13 @@ def owner_dashboard():
 
       <div class="card">
         <h2>3. Manage Food Items</h2>
-
         {% for item in items %}
         <div class="item">
           <h3>{{ item[1] }}</h3>
           <p>Category: {{ item[5] or 'Uncategorized' }}</p>
           <p>Price: ₹{{ item[2] }}</p>
           <p>Type: {{ item[3] }}</p>
-
-          <p>
-            Availability:
+          <p>Availability:
             {% if item[4] %}
               <span class="green">Available</span>
             {% else %}
@@ -726,8 +745,7 @@ def owner_dashboard():
           <form method="POST" action="{{ url_for('owner_edit_item', item_id=item[0]) }}">
             <input type="hidden" name="csrf_token" value="{{ token }}">
             <input name="item_name" value="{{ item[1] }}" required>
-            <input type="number" name="price" value="{{ item[2] }}"
-                   min="0.01" step="0.01" required>
+            <input type="number" name="price" value="{{ item[2] }}" min="0.01" step="0.01" required>
             <select name="type">
               <option value="veg" {% if item[3] == 'veg' %}selected{% endif %}>Veg</option>
               <option value="non-veg" {% if item[3] == 'non-veg' %}selected{% endif %}>Non-Veg</option>
