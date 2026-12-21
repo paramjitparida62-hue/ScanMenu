@@ -13,6 +13,56 @@ app = Flask(
 )
 
 
+def get_db_connection():
+    return psycopg2.connect(os.environ["DATABASE_URL"])
+
+
+def create_tables():
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS restaurants (
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(150) NOT NULL,
+            address TEXT,
+            phone VARCHAR(20),
+            status VARCHAR(20) DEFAULT 'pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS users (
+            id SERIAL PRIMARY KEY,
+            restaurant_id INTEGER REFERENCES restaurants(id),
+            name VARCHAR(100) NOT NULL,
+            email VARCHAR(150) UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL,
+            role VARCHAR(20) DEFAULT 'owner',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS menu_categories (
+            id SERIAL PRIMARY KEY,
+            restaurant_id INTEGER REFERENCES restaurants(id),
+            name VARCHAR(150) NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS menu_items (
+            id SERIAL PRIMARY KEY,
+            restaurant_id INTEGER REFERENCES restaurants(id),
+            category_id INTEGER REFERENCES menu_categories(id),
+            name VARCHAR(200) NOT NULL,
+            price NUMERIC(10,2),
+            type VARCHAR(20) DEFAULT 'veg',
+            available BOOLEAN DEFAULT TRUE
+        );
+    """)
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+
 @app.route("/")
 def home():
     menu_file = BASE_DIR / "menu.json"
@@ -29,21 +79,11 @@ def home():
 
 @app.route("/db-check")
 def db_check():
-    database_url = os.environ.get("DATABASE_URL")
-
-    if not database_url:
-        return "DATABASE_URL not configured", 500
-
     try:
-        connection = psycopg2.connect(
-            database_url,
-            connect_timeout=10
-        )
-
+        connection = get_db_connection()
         cursor = connection.cursor()
         cursor.execute("SELECT version();")
-        result = cursor.fetchone()
-
+        cursor.fetchone()
         cursor.close()
         connection.close()
 
@@ -51,7 +91,14 @@ def db_check():
 
     except Exception:
         app.logger.exception("Database connection failed")
-        return "Database connection failed. Check Render logs.", 500
+        return "Database connection failed", 500
+
+
+try:
+    create_tables()
+    print("ScanMenu database tables are ready!")
+except Exception:
+    app.logger.exception("Database table creation failed")
 
 
 if __name__ == "__main__":
