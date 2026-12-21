@@ -1,9 +1,10 @@
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 import json
 import os
 import psycopg2
 from pathlib import Path
+from werkzeug.security import generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -126,13 +127,11 @@ def db_tables_check():
             "menu_items"
         ]
 
-        all_created = all(
-            table in tables for table in required_tables
-        )
-
         return {
             "tables_found": tables,
-            "all_required_tables_created": all_created
+            "all_required_tables_created": all(
+                table in tables for table in required_tables
+            )
         }
 
     except Exception:
@@ -140,13 +139,127 @@ def db_tables_check():
         return "Table check failed", 500
 
 
-# AUTOMATIC TABLE CREATION ON STARTUP
+# OWNER REGISTRATION
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        restaurant_name = request.form.get(
+            "restaurant_name", ""
+        ).strip()
+
+        owner_name = request.form.get(
+            "owner_name", ""
+        ).strip()
+
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        phone = request.form.get(
+            "phone", ""
+        ).strip()
+
+        password = request.form.get("password", "")
+
+        if not all([
+            restaurant_name,
+            owner_name,
+            email,
+            phone,
+            password
+        ]):
+            return render_template(
+                "register.html",
+                message="Please fill all fields."
+            )
+
+        if len(password) < 8:
+            return render_template(
+                "register.html",
+                message="Password must be at least 8 characters."
+            )
+
+        connection = None
+        cursor = None
+
+        try:
+            connection = get_db_connection()
+            cursor = connection.cursor()
+
+            cursor.execute(
+                "SELECT id FROM users WHERE email = %s",
+                (email,)
+            )
+
+            if cursor.fetchone():
+                return render_template(
+                    "register.html",
+                    message="This email is already registered."
+                )
+
+            cursor.execute("""
+                INSERT INTO restaurants (name, phone, status)
+                VALUES (%s, %s, 'pending')
+                RETURNING id;
+            """, (restaurant_name, phone))
+
+            restaurant_id = cursor.fetchone()[0]
+
+            password_hash = generate_password_hash(password)
+
+            cursor.execute("""
+                INSERT INTO users
+                (restaurant_id, name, email, password_hash, role)
+                VALUES (%s, %s, %s, %s, 'owner');
+            """, (
+                restaurant_id,
+                owner_name,
+                email,
+                password_hash
+            ))
+
+            connection.commit()
+
+            return render_template(
+                "register.html",
+                message="Registration successful! Waiting for admin approval."
+            )
+
+        except Exception:
+            if connection:
+                connection.rollback()
+
+            app.logger.exception("Registration failed")
+
+            return render_template(
+                "register.html",
+                message="Registration failed. Please try again."
+            )
+
+        finally:
+            if cursor:
+                cursor.close()
+
+            if connection:
+                connection.close()
+
+    return render_template("register.html")
+
+
+# AUTOMATIC DATABASE TABLE CREATION
 try:
     create_tables()
     print("ScanMenu database tables are ready!")
+
 except Exception:
     app.logger.exception("Database table creation failed")
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=True
+    )
