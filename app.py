@@ -7,14 +7,14 @@ import secrets
 import psycopg2
 from pathlib import Path
 from functools import wraps
+from decimal import Decimal, InvalidOperation
 from werkzeug.security import generate_password_hash, check_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
 
 app = Flask(__name__, template_folder=str(BASE_DIR / "templates"))
-
-# SECURITY SETTINGS
 app.secret_key = os.environ.get("SECRET_KEY")
+
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SECURE=True,
@@ -22,12 +22,11 @@ app.config.update(
 )
 
 
-# DATABASE CONNECTION
+# DATABASE
 def get_db_connection():
     return psycopg2.connect(os.environ["DATABASE_URL"])
 
 
-# CREATE DATABASE TABLES
 def create_tables():
     connection = get_db_connection()
     cursor = connection.cursor()
@@ -74,7 +73,7 @@ def create_tables():
     connection.close()
 
 
-# CSRF PROTECTION
+# SECURITY
 def csrf_token():
     if "csrf_token" not in session:
         session["csrf_token"] = secrets.token_urlsafe(32)
@@ -87,7 +86,6 @@ def valid_csrf():
     return bool(saved) and hmac.compare_digest(submitted, saved)
 
 
-# LOGIN CHECKS
 def admin_required():
     return session.get("is_admin") is True
 
@@ -96,7 +94,26 @@ def owner_required():
     return session.get("owner_id") is not None
 
 
-# MAIN QR MENU - EXISTING MENU PRESERVED
+def owner_restaurant_id():
+    return session.get("restaurant_id")
+
+
+def check_owner_item(item_id):
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT id FROM menu_items
+        WHERE id = %s AND restaurant_id = %s;
+    """, (item_id, owner_restaurant_id()))
+
+    result = cursor.fetchone()
+    cursor.close()
+    connection.close()
+    return result is not None
+
+
+# EXISTING QR MENU - PRESERVED
 @app.route("/")
 def home():
     menu_file = BASE_DIR / "menu.json"
@@ -123,11 +140,10 @@ def db_check():
         connection.close()
         return "PostgreSQL Connected Successfully!"
     except Exception:
-        app.logger.exception("Database connection failed")
+        app.logger.exception("Database check failed")
         return "Database connection failed", 500
 
 
-# DATABASE TABLE CHECK
 @app.route("/db-tables-check")
 def db_tables_check():
     try:
@@ -158,7 +174,6 @@ def db_tables_check():
                 table in tables for table in required
             )
         }
-
     except Exception:
         app.logger.exception("Table check failed")
         return "Table check failed", 500
@@ -212,7 +227,6 @@ def register():
             """, (restaurant_name, phone))
 
             restaurant_id = cursor.fetchone()[0]
-            password_hash = generate_password_hash(password)
 
             cursor.execute("""
                 INSERT INTO users
@@ -222,7 +236,7 @@ def register():
                 restaurant_id,
                 owner_name,
                 email,
-                password_hash
+                generate_password_hash(password)
             ))
 
             connection.commit()
@@ -308,8 +322,7 @@ def admin_login():
         <h2>SCANMENU ADMIN</h2>
         <input type="hidden" name="csrf_token" value="{{ token }}">
         <input name="username" placeholder="Admin Username" required>
-        <input name="password" type="password"
-          placeholder="Admin Password" required>
+        <input name="password" type="password" placeholder="Admin Password" required>
         <button type="submit">LOGIN</button>
         <p>{{ message }}</p>
       </form>
@@ -337,7 +350,6 @@ def admin_dashboard():
     """)
 
     restaurants = cursor.fetchall()
-
     cursor.close()
     connection.close()
 
@@ -405,7 +417,6 @@ def admin_dashboard():
     """, restaurants=restaurants, token=csrf_token())
 
 
-# ADMIN APPROVE / REJECT
 @app.route("/admin/decision/<int:restaurant_id>", methods=["POST"])
 def admin_decision(restaurant_id):
 
@@ -436,7 +447,6 @@ def admin_decision(restaurant_id):
     return redirect(url_for("admin_dashboard"))
 
 
-# ADMIN LOGOUT
 @app.route("/admin/logout", methods=["POST"])
 def admin_logout():
 
@@ -497,7 +507,6 @@ def owner_login():
                     session["csrf_token"] = secrets.token_urlsafe(32)
 
                     return redirect(url_for("owner_dashboard"))
-
             else:
                 message = "Incorrect email or password."
 
@@ -545,7 +554,7 @@ def owner_login():
     """, token=csrf_token(), message=message)
 
 
-# OWNER DASHBOARD
+# OWNER DASHBOARD + MENU MANAGEMENT
 @app.route("/owner/dashboard")
 def owner_dashboard():
 
@@ -559,23 +568,38 @@ def owner_dashboard():
         SELECT name, status, phone
         FROM restaurants
         WHERE id = %s;
-    """, (session["restaurant_id"],))
+    """, (owner_restaurant_id(),))
 
     restaurant = cursor.fetchone()
 
-    cursor.execute("""
-        SELECT COUNT(*) FROM menu_items
-        WHERE restaurant_id = %s;
-    """, (session["restaurant_id"],))
+    if not restaurant or restaurant[1] != "approved":
+        cursor.close()
+        connection.close()
+        session.clear()
+        return redirect(url_for("owner_login"))
 
-    item_count = cursor.fetchone()[0]
+    cursor.execute("""
+        SELECT id, name
+        FROM menu_categories
+        WHERE restaurant_id = %s
+        ORDER BY name;
+    """, (owner_restaurant_id(),))
+
+    categories = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT mi.id, mi.name, mi.price, mi.type,
+               mi.available, mc.name
+        FROM menu_items mi
+        LEFT JOIN menu_categories mc ON mc.id = mi.category_id
+        WHERE mi.restaurant_id = %s
+        ORDER BY mi.id DESC;
+    """, (owner_restaurant_id(),))
+
+    items = cursor.fetchall()
 
     cursor.close()
     connection.close()
-
-    if not restaurant or restaurant[1] != "approved":
-        session.clear()
-        return redirect(url_for("owner_login"))
 
     return render_template_string("""
     <!DOCTYPE html>
@@ -584,43 +608,348 @@ def owner_dashboard():
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>ScanMenu Owner Dashboard</title>
       <style>
-        body { background:#101010; color:white; font-family:Arial; padding:20px; }
-        h1 { color:#d9b66f; }
-        .card { background:#202020; padding:20px; border-radius:12px;
-          border:1px solid #b89550; margin:15px 0; }
-        .status { color:#76df9a; font-weight:bold; }
-        button { background:#c5a15e; color:black; border:0;
-          border-radius:7px; padding:12px 20px; font-weight:bold; }
+        body {
+          background:#101010;
+          color:white;
+          font-family:Arial;
+          padding:20px;
+          margin:0;
+        }
+        h1,h2 { color:#d9b66f; }
+        .card {
+          background:#202020;
+          padding:20px;
+          border-radius:12px;
+          border:1px solid #b89550;
+          margin:15px 0;
+        }
+        input,select {
+          box-sizing:border-box;
+          width:100%;
+          padding:12px;
+          margin:7px 0;
+          border:0;
+          border-radius:6px;
+        }
+        button {
+          padding:11px 15px;
+          border:0;
+          border-radius:6px;
+          background:#c5a15e;
+          color:black;
+          font-weight:bold;
+          cursor:pointer;
+          margin:4px 0;
+        }
+        .danger { background:#bd4545; color:white; }
+        .green { color:#76df9a; }
+        .red { color:#ff8b8b; }
+        .item {
+          border-bottom:1px solid #555;
+          padding:15px 0;
+        }
+        .item form { margin:5px 0; }
+        .logout { background:#555; color:white; }
       </style>
     </head>
     <body>
+
       <h1>SCANMENU OWNER</h1>
       <h3>Welcome, {{ owner_name }}!</h3>
 
       <div class="card">
         <h2>{{ restaurant[0] }}</h2>
         <p>Phone: {{ restaurant[2] or 'Not available' }}</p>
-        <p>Status: <span class="status">{{ restaurant[1] }}</span></p>
-        <p>Total Menu Items: {{ item_count }}</p>
+        <p>Status: <span class="green">{{ restaurant[1] }}</span></p>
+        <p>Total Menu Items: {{ items|length }}</p>
       </div>
 
       <div class="card">
-        <h3>Restaurant Dashboard</h3>
-        <p>Your owner account is active.</p>
-        <p>Menu management features will be added next.</p>
+        <h2>1. Add Food Category</h2>
+        <form method="POST" action="{{ url_for('owner_add_category') }}">
+          <input type="hidden" name="csrf_token" value="{{ token }}">
+          <input name="category_name" placeholder="Example: Indian Main Course" required>
+          <button type="submit">ADD CATEGORY</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>2. Add New Food Item</h2>
+
+        {% if categories %}
+        <form method="POST" action="{{ url_for('owner_add_item') }}">
+          <input type="hidden" name="csrf_token" value="{{ token }}">
+
+          <input name="item_name" placeholder="Food Item Name" required>
+
+          <input type="number" name="price" placeholder="Price in INR"
+                 min="0.01" step="0.01" required>
+
+          <select name="category_id" required>
+            <option value="">Select Category</option>
+            {% for c in categories %}
+              <option value="{{ c[0] }}">{{ c[1] }}</option>
+            {% endfor %}
+          </select>
+
+          <select name="type" required>
+            <option value="veg">Veg</option>
+            <option value="non-veg">Non-Veg</option>
+          </select>
+
+          <button type="submit">ADD FOOD ITEM</button>
+        </form>
+        {% else %}
+          <p>Please create a food category first.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>3. Manage Food Items</h2>
+
+        {% for item in items %}
+        <div class="item">
+          <h3>{{ item[1] }}</h3>
+          <p>Category: {{ item[5] or 'Uncategorized' }}</p>
+          <p>Price: ₹{{ item[2] }}</p>
+          <p>Type: {{ item[3] }}</p>
+
+          <p>
+            Availability:
+            {% if item[4] %}
+              <span class="green">Available</span>
+            {% else %}
+              <span class="red">Unavailable</span>
+            {% endif %}
+          </p>
+
+          <form method="POST" action="{{ url_for('owner_edit_item', item_id=item[0]) }}">
+            <input type="hidden" name="csrf_token" value="{{ token }}">
+            <input name="item_name" value="{{ item[1] }}" required>
+            <input type="number" name="price" value="{{ item[2] }}"
+                   min="0.01" step="0.01" required>
+            <select name="type">
+              <option value="veg" {% if item[3] == 'veg' %}selected{% endif %}>Veg</option>
+              <option value="non-veg" {% if item[3] == 'non-veg' %}selected{% endif %}>Non-Veg</option>
+            </select>
+            <button type="submit">SAVE CHANGES</button>
+          </form>
+
+          <form method="POST" action="{{ url_for('owner_toggle_item', item_id=item[0]) }}">
+            <input type="hidden" name="csrf_token" value="{{ token }}">
+            <button type="submit">
+              {% if item[4] %}MARK UNAVAILABLE{% else %}MARK AVAILABLE{% endif %}
+            </button>
+          </form>
+
+          <form method="POST" action="{{ url_for('owner_delete_item', item_id=item[0]) }}"
+                onsubmit="return confirm('Delete this food item?');">
+            <input type="hidden" name="csrf_token" value="{{ token }}">
+            <button class="danger" type="submit">DELETE ITEM</button>
+          </form>
+        </div>
+        {% else %}
+          <p>No food items added yet.</p>
+        {% endfor %}
       </div>
 
       <form method="POST" action="{{ url_for('owner_logout') }}">
         <input type="hidden" name="csrf_token" value="{{ token }}">
-        <button type="submit">Logout</button>
+        <button class="logout" type="submit">LOGOUT</button>
       </form>
+
     </body>
     </html>
     """,
     owner_name=session.get("owner_name"),
     restaurant=restaurant,
-    item_count=item_count,
+    categories=categories,
+    items=items,
     token=csrf_token())
+
+
+# ADD CATEGORY
+@app.route("/owner/category/add", methods=["POST"])
+def owner_add_category():
+
+    if not owner_required():
+        return redirect(url_for("owner_login"))
+
+    if not valid_csrf():
+        return "Invalid request. Refresh the page.", 400
+
+    name = request.form.get("category_name", "").strip()
+
+    if not name or len(name) > 150:
+        return "Invalid category name.", 400
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        INSERT INTO menu_categories (restaurant_id, name)
+        VALUES (%s, %s);
+    """, (owner_restaurant_id(), name))
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("owner_dashboard"))
+
+
+# ADD FOOD ITEM
+@app.route("/owner/item/add", methods=["POST"])
+def owner_add_item():
+
+    if not owner_required():
+        return redirect(url_for("owner_login"))
+
+    if not valid_csrf():
+        return "Invalid request. Refresh the page.", 400
+
+    name = request.form.get("item_name", "").strip()
+    price_text = request.form.get("price", "")
+    category_text = request.form.get("category_id", "")
+    food_type = request.form.get("type", "")
+
+    if not name or len(name) > 200:
+        return "Invalid food name.", 400
+
+    if food_type not in ["veg", "non-veg"]:
+        return "Invalid food type.", 400
+
+    try:
+        price = Decimal(price_text)
+        category_id = int(category_text)
+        if not price.is_finite() or price <= 0:
+            raise ValueError()
+    except (InvalidOperation, ValueError, TypeError):
+        return "Enter a valid price and category.", 400
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT id FROM menu_categories
+        WHERE id = %s AND restaurant_id = %s;
+    """, (category_id, owner_restaurant_id()))
+
+    if not cursor.fetchone():
+        cursor.close()
+        connection.close()
+        return "Invalid category.", 400
+
+    cursor.execute("""
+        INSERT INTO menu_items
+        (restaurant_id, category_id, name, price, type, available)
+        VALUES (%s, %s, %s, %s, %s, TRUE);
+    """, (
+        owner_restaurant_id(),
+        category_id,
+        name,
+        price,
+        food_type
+    ))
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("owner_dashboard"))
+
+
+# EDIT FOOD ITEM
+@app.route("/owner/item/<int:item_id>/edit", methods=["POST"])
+def owner_edit_item(item_id):
+
+    if not owner_required():
+        return redirect(url_for("owner_login"))
+
+    if not valid_csrf():
+        return "Invalid request.", 400
+
+    name = request.form.get("item_name", "").strip()
+    food_type = request.form.get("type", "")
+
+    try:
+        price = Decimal(request.form.get("price", ""))
+        if not price.is_finite() or price <= 0:
+            raise ValueError()
+    except (InvalidOperation, ValueError):
+        return "Enter a valid price.", 400
+
+    if not name or len(name) > 200:
+        return "Invalid food name.", 400
+
+    if food_type not in ["veg", "non-veg"]:
+        return "Invalid food type.", 400
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE menu_items
+        SET name = %s, price = %s, type = %s
+        WHERE id = %s AND restaurant_id = %s;
+    """, (name, price, food_type, item_id, owner_restaurant_id()))
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("owner_dashboard"))
+
+
+# DELETE FOOD ITEM
+@app.route("/owner/item/<int:item_id>/delete", methods=["POST"])
+def owner_delete_item(item_id):
+
+    if not owner_required():
+        return redirect(url_for("owner_login"))
+
+    if not valid_csrf():
+        return "Invalid request.", 400
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        DELETE FROM menu_items
+        WHERE id = %s AND restaurant_id = %s;
+    """, (item_id, owner_restaurant_id()))
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("owner_dashboard"))
+
+
+# AVAILABLE / UNAVAILABLE
+@app.route("/owner/item/<int:item_id>/availability", methods=["POST"])
+def owner_toggle_item(item_id):
+
+    if not owner_required():
+        return redirect(url_for("owner_login"))
+
+    if not valid_csrf():
+        return "Invalid request.", 400
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE menu_items
+        SET available = NOT available
+        WHERE id = %s AND restaurant_id = %s;
+    """, (item_id, owner_restaurant_id()))
+
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("owner_dashboard"))
 
 
 # OWNER LOGOUT
@@ -637,7 +966,7 @@ def owner_logout():
     return redirect(url_for("owner_login"))
 
 
-# AUTOMATIC TABLE CREATION
+# STARTUP
 try:
     create_tables()
     print("ScanMenu database tables are ready!")
