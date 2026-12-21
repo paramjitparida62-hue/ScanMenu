@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScanMenu | Owner Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            background: #101010;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: #1c1c1c;
+            border: 1px solid #b8944e;
+            border-radius: 15px;
+            padding: 28px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d6b46b;
+            letter-spacing: 2px;
+        }
+
+        p {
+            text-align: center;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 7px;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #555;
+            background: #292929;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d6b46b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 7px;
+            background: #d6b46b;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #edcd86;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #ff9999;
+            text-align: center;
+        }
+
+        .login {
+            margin-top: 20px;
+            text-align: center;
+            color: #bbb;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>SCANMENU</h1>
+        <p>Restaurant Owner Registration</p>
+
+        <form method="POST" action="/register">
+
+            <label>Restaurant Name</label>
+            <input type="text" name="restaurant_name"
+                   placeholder="Enter restaurant name" required maxlength="150">
+
+            <label>Owner Name</label>
+            <input type="text" name="owner_name"
+                   placeholder="Enter owner name" required maxlength="100">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter email address" required maxlength="150">
+
+            <label>Mobile Number</label>
+            <input type="tel" name="phone"
+                   placeholder="Enter mobile number" required maxlength="20">
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Create password" required minlength="8">
+
+            <button type="submit">REGISTER RESTAURANT</button>
+
+        </form>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <div class="login">
+            Registration requires admin approval.
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SCANMENU | Luxury Digital Dining</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #f5f0e6;
+    font-family: 'Montserrat', sans-serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 48px 15px 38px;
+    border: 1px solid #8d7136;
+    background: linear-gradient(145deg, #191714, #090909);
+    border-radius: 5px;
+    position: relative;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 47px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    background: linear-gradient(
+        90deg,
+        #9c762e,
+        #f9e4a5,
+        #c69c45,
+        #fff0b9
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+    color: #c9b47d;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-top: 10px;
+}
+
+.line {
+    width: 65px;
+    height: 1px;
+    background: #c6a35b;
+    margin: 22px auto;
+}
+
+.subtitle {
+    color: #d5c8a8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.section-heading {
+    text-align: center;
+    margin: 38px 0 25px;
+}
+
+.section-heading p {
+    color: #c5a35a;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: #f4e8cb;
+}
+
+.item {
+    background: linear-gradient(110deg, #1b1915, #10100f);
+    border: 1px solid #423720;
+    padding: 23px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: #f2e7cf;
+    margin-bottom: 7px;
+}
+
+.category {
+    color: #ad9970;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.price {
+    color: #dfbd70;
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 17px;
+    letter-spacing: 1px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    padding: 25px 10px;
+    border-top: 1px solid #423720;
+}
+
+footer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d5b56b;
+    letter-spacing: 4px;
+    font-size: 20px;
+}
+
+footer p {
+    font-size: 9px;
+    color: #8f8778;
+    letter-spacing: 2px;
+    margin-top: 9px;
+}
+
+@media(max-width: 480px) {
+    body {
+        padding: 13px;
+    }
+
+    .logo {
+        font-size: 37px;
+        letter-spacing: 5px;
+    }
+
+    .section-heading h2 {
+        font-size: 33px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">SCANMENU</div>
+    <div class="tagline">THE ART OF DIGITAL DINING</div>
+    <div class="line"></div>
+    <div class="subtitle">Discover. Explore. Enjoy.</div>
+</header>
+
+<div class="section-heading">
+    <p>CURATED FOR YOU</p>
+    <h2>Our Menu</h2>
+    <div class="line"></div>
+</div>
+
+{% for item in menu %}
+<div class="item">
+    <h3>{{ item.name }}</h3>
+    <p class="category">{{ item.category }}</p>
+    <p class="price">₹ {{ item.price }}</p>
+</div>
+{% endfor %}
+
+<footer>
+    <h3>SCANMENU</h3>
+    <p>POWERED BY SCANMENU</p>
+</footer>
+
+</div>
+
+</body>
+</html>
